@@ -1,0 +1,52 @@
+<style>
+
+    td {
+        background-color: #585858;
+        color: #d2d2d2;                
+    }
+
+    td:hover {
+        transition: background-color 0.9s ease;
+        background-color: #000000;
+    }
+
+    td .is-pulled-right {
+        opacity: 0;        
+    }
+
+    td:hover .is-pulled-right {
+        transition: opacity 1.3s ease;
+        opacity: 1;
+    }
+
+</style>
+
+<h1 class="mt-4">Lista de arquivos</h1>
+
+<input type="hidden" id="path_name" data-path="{{ path_name }}">
+<table class="table is-fullwidth is-hoverable mt-6">
+    <tbody>
+        {% for item in items %}
+            <tr style="font-size: 26px;">
+                <td data-path="{{ item }}">
+                    {{ item }}
+                    <button class="button is-success is-pulled-right">></button>
+                </td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<script>
+
+    $(document).ready(function() {
+        $('td').click(function() {
+            let path = `player/${$("#path_name").data("path")}/${$(this).data("path")}`;
+
+            getModule(path)
+				.then(response=>{
+					$("#container").html(response);
+				})
+        })
+    })
+
+</script>

@@ -1,0 +1,117 @@
+<style>
+	.movie-card {
+		position: relative;
+		overflow: hidden;
+	}
+
+	.movie-card .overlay {
+		position: absolute;
+		inset: 0;
+		/* background: rgba(0, 0, 0, 0.6); */
+		color: white;
+
+		opacity: 0;
+		background: linear-gradient(
+			to bottom,
+			rgba(0,0,0,0.2) 0%,
+			rgba(0,0,0,0.6) 40%,
+			rgba(0,0,0,0.8) 100%
+		);
+
+		backdrop-filter: blur(0px);
+		opacity: 0;
+
+		transition:
+			opacity 0.25s ease,
+			backdrop-filter 0.25s ease;
+
+		display: flex;
+		align-items: flex-end;
+		padding: 12px;
+	}
+
+	/* aparece no hover */
+	.movie-card:hover .overlay {
+		opacity: 1;
+	}	
+
+	.movie-card img {
+		transition: transform 0.3s ease;
+	}
+
+	.movie-card:hover img {
+		transform: scale(1.05);
+	}
+
+	.overlay .title {
+		opacity: 0;
+	}
+
+	.movie-card:hover .title {
+		animation: titleReveal 0.4s ease forwards;
+	}
+
+	@keyframes titleReveal {
+		from {
+			opacity: 0;
+			transform: translateY(20px);
+		}
+
+		to {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+</style>
+<div class="columns is-multiline mt-6">
+	{% for path in content %}
+	<div class="column is-one-quarter">
+		<div class="card movie-card" style="width: 22rem;" data-path="{{ path.full_name }}">
+			<div class="card-image">
+				<figure class="image is-4by3">
+					<img src="{{ path.thumbnail_path }}" class="thumbnail-img" alt="">
+				</figure>
+
+				<div class="overlay">
+					<p class="title has-text-grey-light" style="font-size: 24px;">{{ path.name }}</p>					
+				</div>
+			</div>
+		</div>
+	</div>
+	{% endfor %}	
+</div>
+<script>
+
+	$(document).ready(function () {
+		// $(".card").hover(
+		// 	function () { cardHoverHandlerIn(this) },
+		// 	function () { cardHoverHandlerOut(this) }
+		// )
+		$(".movie-card").hover(
+			function () {
+				$(this).find(".overlay").fadeIn(200);
+			},
+			function () {
+				$(this).find(".overlay").fadeOut(200);
+			}
+		);
+
+		$(".movie-card").on('click', function() {
+			let path = $(this).data("path");
+
+			getModule(`list/${path}`)
+				.then(response=>{
+					$("#container").html(response);
+				})
+		});
+	});
+
+	function cardHoverHandlerIn() {
+
+	}
+
+	function cardHoverHandlerOut() {
+
+	}
+
+</script>

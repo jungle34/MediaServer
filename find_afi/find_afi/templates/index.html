@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navegador de Arquivos Remotos</title>
+    <!-- Importar Bulma via CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bulma/0.9.3/css/bulma.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <style>        
+        a.navbar-item.navbar-module:hover {
+            background-color: #1f1f1f;
+            color: #ffe1e3;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        /* .custom-navbar {            
+            background: linear-gradient(180deg, #c9494f 0%, #E50914 100%);            
+        } */
+        .custom-navbar {
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0.7) 10%, rgba(0, 0, 0, 0) 100%);            
+            transition: background-color 0.3s ease;
+        }        
+    </style>    
+    <style>
+
+        #background {
+            position: fixed;
+            inset: 0;
+
+            background-image: url('img/gradient.png');
+            background-size: cover;
+            background-position: center;
+
+            z-index: -1;
+            height: 350%;
+
+            transform: translateY(0);
+        }
+
+        .container video {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+    </style>
+</head>
+<body class="has-text-white-bis">
+    <div id="background"></div>
+    <!-- Navbar -->
+    <nav class="navbar custom-navbar">
+        <div class="container container-custom">
+            <div class="navbar-brand">
+                <a class="navbar-item" href="">
+                    <img src="img/local-path-logo.svg" alt="Local Path" class="navbar-item-logo">                    
+                </a>                
+            </div>
+
+            <div class="navbar-menu">
+                <div class="navbar-start">                    
+                    <a class="navbar-item navbar-module" style="color: #ffe1e3;" data-module="explorar/" type="button">
+                        Explorar
+                    </a>
+                    <a class="navbar-item navbar-module" style="color: #ffe1e3;" data-module="configuracoes/" type="button">
+                        Configurações
+                    </a>
+                </div>                
+            </div>
+        </div>
+    </nav>
+
+    <!-- Container de Conteúdo -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <div class="container container-custom is-fullheight" id="container">
+        <section class="section">
+            <h1 class="title">Bem-vindo ao Navegador de Arquivos Remotos</h1>
+            <p>Explore seus arquivos remotos com facilidade.</p>
+        </section>
+    </div>
+        
+    <script>
+
+        $(window).on('scroll', function() {
+
+            const scrollTop = $(this).scrollTop() * -1;
+
+            $('#background').css(
+                'transform',
+                `translateY(${calcParallax(scrollTop)}px)`
+            );
+
+        });
+
+        function calcParallax(scrollTop) {
+            let scrollTop_pct = ((scrollTop / 100) * 50)
+
+            return scrollTop - scrollTop_pct;
+        }
+
+        $(document).ready(function() {
+            $('.navbar-module').on('click', function() {
+                let module = $(this).data('module');
+
+                getModule(module)
+                    .then(response=>{
+                        $("#container").html(response);
+                    })
+            });
+        });
+
+        async function getModule(module) {
+            let response = await $.ajax({
+                url: `${module}`,
+                method: 'GET'
+            });
+
+            return response;
+        }
+
+    </script>
+</body>
+</html>

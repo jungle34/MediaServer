@@ -1,0 +1,6 @@
+/aider_env/
+.aider*
+__pycache__/
+*.py[cod]
+*$py.class
+db.sqlite3

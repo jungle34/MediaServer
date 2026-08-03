@@ -1,0 +1,46 @@
+<style>
+    /* .player {
+        width: 100%;
+        max-width: 900px;
+        position: relative;
+    }
+
+    video {
+        width: 100%;
+        display: block;
+    } */
+
+    .controls {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        padding: 10px;
+        background: #111;
+    }
+
+    #seek {
+        flex: 1;
+    }
+</style>
+<a class="button is-link is-dark opt-module is-pulled-right mb-4" data-module="list/{{ path }}">Voltar</a>
+<div class="player mt-4" id="player-container">
+    <video id="video" controls>            
+        <source
+            src="{% url 'stream' file_name=filename path_name=path %}"
+            type="video/mp4">
+    </video>    
+</div>
+<script>
+
+    $(document).ready(function() {
+        $(".opt-module").on("click", function() {
+            let module = $(this).data("module");
+
+            getModule(module)
+                .then(response=>{
+                    $("#container").html(response);
+                });
+        })
+    })
+
+</script>
